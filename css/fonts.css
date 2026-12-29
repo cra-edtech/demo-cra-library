@@ -1,20 +1,7 @@
 /* ==========================================================================
-   CRA Central Library — Custom Institutional Fonts (Chulabhorn Likit Text Only)
-   ใช้ฟอนต์ Chulabhorn Likit Text ทั้งเว็บไซต์ (รวมถึงหัวข้อหลักแทนฟอนต์ Display)
+   CRA Central Library â€” Institutional Fonts (Chulabhorn Likit Text Only)
+   à¸Šà¸·à¹ˆà¸­à¹„à¸Ÿà¸¥à¹Œà¸•à¸±à¸§à¸žà¸´à¸¡à¸žà¹Œà¹€à¸¥à¹‡à¸à¸•à¸£à¸‡à¸à¸±à¸šà¹‚à¸Ÿà¸¥à¹€à¸”à¸­à¸£à¹Œ fonts/ à¸šà¸™ GitHub
    ========================================================================== */
-
-/* แทนที่ชื่อ Chulabhorn Likit Display ด้วยไฟล์ Chulabhorn Likit Text (Bold)
-   เพื่อให้ทุกหัวข้อแสดงเป็นฟอนต์ Text ตัวหนาโดยไม่ต้องแก้ไฟล์ base.css */
-@font-face {
-  font-family: 'Chulabhorn Likit Display';
-  src: url('../fonts/chulabhornlikittext-bold.eot');
-  src: url('../fonts/chulabhornlikittext-bold.eot?#iefix') format('embedded-opentype'),
-       url('../fonts/chulabhornlikittext-bold.woff2') format('woff2'),
-       url('../fonts/chulabhornlikittext-bold.woff') format('woff');
-  font-weight: 400 700;
-  font-style: normal;
-  font-display: swap;
-}
 
 @font-face {
   font-family: 'Chulabhorn Likit Text';
