@@ -1,0 +1,307 @@
+/* ==========================================================================
+   CRA Central Library — Base Styles (Theme Variables, Header, Footer, Common)
+   ========================================================================== */
+
+:root {
+  --font-body: 'Chulabhorn Likit Text', 'Prompt', 'Noto Sans Thai', sans-serif;
+  --font-display: 'Chulabhorn Likit Display', 'Chulabhorn Likit Text', 'Prompt', sans-serif;
+  --sky-600: #0284C7;
+  --sky-500: #0EA5E9;
+  --sky-400: #38BDF8;
+  --sky-100: #E0F2FE;
+  --sky-50: #F4FAFF;
+  --ink-900: #0F172A;
+  --ink-700: #334155;
+  --ink-500: #64748B;
+  --orange-500: #FF6900;
+  --orange-400: #FF8533;
+  --orange-50: #FFF4ED;
+  --green-600: #059669;
+  --green-50: #ECFDF5;
+  --white: #FFFFFF;
+  --border: #E2EEF8;
+  --radius-xl: 24px;
+  --radius-lg: 18px;
+  --radius-md: 12px;
+  --shadow-sm: 0 4px 16px -4px rgba(15, 23, 42, 0.05);
+  --shadow-md: 0 12px 32px -8px rgba(2, 132, 199, 0.12);
+  --shadow-lg: 0 24px 56px -12px rgba(2, 132, 199, 0.16);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: var(--font-body);
+  color: var(--ink-700);
+  background-color: var(--white);
+  line-height: 1.65;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select, textarea {
+  font-family: var(--font-body);
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 24px;
+}
+
+/* 1. Slim OpenAthens Bar */
+.openathens-bar {
+  background: linear-gradient(90deg, #FFF4ED 0%, #FFEDD5 50%, #FFF4ED 100%);
+  border-bottom: 1px solid #FED7AA;
+  color: #9A3412;
+  font-size: 13px;
+  padding: 7px 16px;
+  text-align: center;
+  font-weight: 500;
+}
+.openathens-bar a {
+  color: var(--orange-500);
+  font-weight: 700;
+  margin-left: 8px;
+  padding: 2px 12px;
+  background: var(--white);
+  border-radius: 20px;
+  box-shadow: 0 2px 6px rgba(255, 105, 0, 0.12);
+  transition: all 0.2s;
+}
+.openathens-bar a:hover {
+  background: var(--orange-500);
+  color: var(--white);
+}
+
+/* 2. Floating Glass Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: rgba(255, 255, 255, 0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+}
+.nav-wrap {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  height: 76px;
+  gap: 16px;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+.brand-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, var(--sky-500), var(--sky-600));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 6px 16px rgba(2, 132, 199, 0.25);
+}
+.brand-text h1 {
+  font-size: 16px;
+  font-weight: 700;
+  color: var(--ink-900);
+  line-height: 1.25;
+  white-space: nowrap;
+}
+.brand-text span {
+  font-size: 11px;
+  color: var(--ink-500);
+  display: block;
+  white-space: nowrap;
+}
+
+.nav-links {
+  display: flex;
+  list-style: none;
+  gap: 4px;
+  align-items: center;
+}
+.nav-links a {
+  font-size: 13.5px;
+  font-weight: 500;
+  color: var(--ink-700);
+  padding: 8px 12px;
+  border-radius: 10px;
+  white-space: nowrap;
+  transition: all 0.2s;
+}
+.nav-links a:hover {
+  background: var(--sky-50);
+  color: var(--sky-600);
+}
+.nav-links a.active {
+  color: var(--sky-600);
+  font-weight: 600;
+  background: var(--sky-100);
+}
+
+.nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-shrink: 0;
+}
+.btn-mylibrary {
+  background: var(--ink-900);
+  color: var(--white);
+  padding: 8px 16px;
+  border-radius: 30px;
+  font-size: 12.5px;
+  font-weight: 600;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: all 0.2s;
+}
+.btn-mylibrary:hover {
+  background: var(--orange-500);
+  transform: translateY(-1px);
+}
+.mobile-btn {
+  display: none;
+  background: var(--sky-50);
+  border: 1px solid var(--border);
+  color: var(--sky-600);
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.mobile-drawer {
+  display: none;
+  background: var(--white);
+  border-bottom: 1px solid var(--border);
+  padding: 16px 24px 20px;
+}
+.mobile-drawer.open {
+  display: block;
+}
+.mobile-drawer ul {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+.mobile-drawer a {
+  display: block;
+  padding: 10px 14px;
+  border-radius: 10px;
+  background: var(--sky-50);
+  color: var(--ink-900);
+  font-weight: 500;
+  font-size: 14px;
+}
+
+/* Shared Buttons */
+.btn-ghost {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: var(--sky-50);
+  color: var(--sky-600);
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 0.2s;
+}
+.btn-ghost:hover {
+  background: var(--sky-600);
+  color: var(--white);
+}
+.btn-accent {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 18px;
+  border-radius: 30px;
+  background: var(--orange-500);
+  color: var(--white);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 4px 12px rgba(255, 105, 0, 0.22);
+}
+
+/* Clean Sky Footer */
+footer {
+  background: linear-gradient(180deg, #F4FAFF 0%, #E0F2FE 100%);
+  padding: 48px 0 24px;
+  border-top: 1px solid var(--sky-100);
+}
+.foot-grid {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr 1fr;
+  gap: 32px;
+  margin-bottom: 28px;
+}
+footer h4 {
+  font-size: 15.5px;
+  color: var(--ink-900);
+  margin-bottom: 12px;
+}
+footer p, footer li {
+  font-size: 13.5px;
+  color: var(--ink-700);
+  margin-bottom: 6px;
+  list-style: none;
+}
+.foot-bottom {
+  text-align: center;
+  padding-top: 18px;
+  border-top: 1px solid rgba(2, 132, 199, 0.14);
+  font-size: 12.5px;
+  color: var(--ink-500);
+}
+
+/* Floating Chat Button */
+.chat-fab {
+  position: fixed;
+  bottom: 22px;
+  right: 22px;
+  background: linear-gradient(135deg, var(--orange-500), var(--orange-400));
+  color: var(--white);
+  padding: 12px 20px;
+  border-radius: 50px;
+  box-shadow: 0 8px 24px rgba(255, 105, 0, 0.35);
+  font-size: 13.5px;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  z-index: 999;
+}
+
+@media (max-width: 1100px) {
+  .nav-links { display: none; }
+  .mobile-btn { display: inline-flex; align-items: center; justify-content: center; }
+}
+@media (max-width: 768px) {
+  .foot-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 540px) {
+  .brand-text h1 { font-size: 14.5px; }
+  .btn-mylibrary span, .chat-fab span { display: none; }
+  .chat-fab { padding: 14px; border-radius: 50%; }
+}
