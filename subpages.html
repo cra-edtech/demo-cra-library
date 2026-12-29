@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>หน้าย่อยบริการด่วน | ห้องสมุดกลาง ราชวิทยาลัยจุฬาภรณ์ (CRA Central Library)</title>
+
+  <!-- Google Fonts Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/subpages.css">
+</head>
+<body>
+
+  <div class="openathens-bar">
+    <i class="fa-solid fa-key"></i> การเข้าใช้ทรัพยากรอิเล็กทรอนิกส์และฐานข้อมูลของห้องสมุด กรุณาล็อกอินผ่านระบบ <strong>OpenAthens</strong>
+    <a href="#openathens" onclick="switchPage('openathens')">วิธีเข้าใช้งาน &rarr;</a>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5.5C9.8 4.2 6.8 4 4 4.8V18.2C6.8 17.4 9.8 17.6 12 19C14.2 17.6 17.2 17.4 20 18.2V4.8C17.2 4 14.2 4.2 12 5.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 5.5V19" stroke="#FFD0B0" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ห้องสมุดราชวิทยาลัยจุฬาภรณ์</h1>
+          <span>Chulabhorn Royal Academy Library</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html">หน้าหลัก</a></li>
+        <li><a href="#databases" onclick="switchPage('databases')">e-Resource</a></li>
+        <li><a href="#journals" onclick="switchPage('journals')">วารสารอิเล็กทรอนิกส์</a></li>
+        <li><a href="#openathens" onclick="switchPage('openathens')">คู่มือ &amp; KM</a></li>
+        <li><a href="#recommend" onclick="switchPage('recommend')">บริการห้องสมุด</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="#renew" onclick="switchPage('renew')" class="btn-mylibrary"><i class="fa-solid fa-user"></i> <span>My Library (FOLIO)</span></a>
+        <button class="mobile-btn" onclick="toggleSubMenu()" aria-label="เมนู"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html">หน้าหลัก</a></li>
+        <li><a href="#databases" onclick="switchPage('databases'); toggleSubMenu();">ฐานข้อมูลออนไลน์</a></li>
+        <li><a href="#journals" onclick="switchPage('journals'); toggleSubMenu();">วารสารอิเล็กทรอนิกส์</a></li>
+        <li><a href="#renew" onclick="switchPage('renew'); toggleSubMenu();">ตรวจสอบรายการยืม</a></li>
+        <li><a href="#openathens" onclick="switchPage('openathens'); toggleSubMenu();">คู่มือใช้นอกเครือข่าย (OpenAthens)</a></li>
+        <li><a href="#recommend" onclick="switchPage('recommend'); toggleSubMenu();">เสนอซื้อหนังสือ</a></li>
+        <li><a href="#ask" onclick="switchPage('ask'); toggleSubMenu();">ถามบรรณารักษ์</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <div class="switcher-strip">
+    <div class="container">
+      <div class="switcher-label"><i class="fa-solid fa-layer-group" style="color:var(--sky-600);"></i> เลือกดูต้นแบบหน้าย่อยทั้ง 6 บริการด่วน:</div>
+      <div class="switcher-grid">
+        <button class="sw-btn active" data-target="databases" onclick="switchPage('databases')"><div class="sw-ico"><i class="fa-solid fa-database"></i></div><div class="sw-text"><strong>ฐานข้อมูลออนไลน์</strong><small>E-Databases</small></div></button>
+        <button class="sw-btn" data-target="journals" onclick="switchPage('journals')"><div class="sw-ico"><i class="fa-solid fa-book-bookmark"></i></div><div class="sw-text"><strong>วารสารอิเล็กทรอนิกส์</strong><small>E-Journals</small></div></button>
+        <button class="sw-btn" data-target="renew" onclick="switchPage('renew')"><div class="sw-ico"><i class="fa-solid fa-rotate-right"></i></div><div class="sw-text"><strong>ตรวจสอบรายการยืม</strong><small>Self Renew</small></div></button>
+        <button class="sw-btn" data-target="openathens" onclick="switchPage('openathens')"><div class="sw-ico"><i class="fa-solid fa-globe"></i></div><div class="sw-text"><strong>คู่มือใช้นอกเครือข่าย</strong><small>OpenAthens SSO</small></div></button>
+        <button class="sw-btn" data-target="recommend" onclick="switchPage('recommend')"><div class="sw-ico"><i class="fa-solid fa-cart-plus"></i></div><div class="sw-text"><strong>เสนอซื้อหนังสือ</strong><small>Recommendation</small></div></button>
+        <button class="sw-btn" data-target="ask" onclick="switchPage('ask')"><div class="sw-ico"><i class="fa-solid fa-comments"></i></div><div class="sw-text"><strong>ถามบรรณารักษ์</strong><small>Ask a Librarian</small></div></button>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE 1: E-DATABASES -->
+  <main id="page-databases" class="sub-page active">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">ฐานข้อมูลออนไลน์ (E-Databases)</span></div><div class="sub-hero-row"><div><h2>ฐานข้อมูลออนไลน์ (E-Databases)</h2><p>รวบรวมฐานข้อมูลอิเล็กทรอนิกส์ทางการแพทย์ พยาบาลศาสตร์ วิทยาศาสตร์สุขภาพ และสหสาขาวิชา เข้าใช้งานได้ทุกที่ผ่าน OpenAthens</p></div><button class="btn-primary" onclick="switchPage('openathens')"><i class="fa-solid fa-key"></i> คู่มือเข้าใช้ผ่าน OpenAthens</button></div></div></section>
+    <section class="sec-body"><div class="container">
+      <div class="filter-toolbar">
+        <div class="filter-top">
+          <div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="dbSearch" placeholder="ค้นหาชื่อฐานข้อมูล เช่น ClinicalKey, Scopus, UpToDate..." oninput="filterDatabases()"></div>
+          <div class="pill-row" id="dbCatPills">
+            <button class="pill active" onclick="setDbCat(this, 'all')">ทั้งหมด</button>
+            <button class="pill" onclick="setDbCat(this, 'medicine')">การแพทย์ &amp; คลินิก</button>
+            <button class="pill" onclick="setDbCat(this, 'nursing')">พยาบาลศาสตร์</button>
+            <button class="pill" onclick="setDbCat(this, 'research')">วิจัย &amp; บรรณานุกรม</button>
+          </div>
+        </div>
+        <div class="az-bar">
+          <button class="az-btn active" onclick="filterDbLetter(this, 'all')">ALL</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'C')">C</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'E')">E</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'P')">P</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'S')">S</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'U')">U</button>
+          <button class="az-btn" onclick="filterDbLetter(this, 'W')">W</button>
+        </div>
+      </div>
+      <div class="db-grid" id="dbGrid">
+        <div class="db-card" data-cat="medicine" data-name="ClinicalKey"><div class="db-logo-mock"><span class="db-access-tag">OpenAthens</span><strong>ClinicalKey</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">การแพทย์ &amp; คลินิก</span><h4>ClinicalKey</h4><p>ฐานข้อมูลทางการแพทย์ฉบับเต็ม ครอบคลุมตำราแพทย์ วารสาร แนวทางเวชปฏิบัติ รูปภาพ และวิดีโอหัตถการ</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเชื่อมต่อ ClinicalKey ผ่าน OpenAthens...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+        <div class="db-card" data-cat="medicine" data-name="UpToDate"><div class="db-logo-mock"><span class="db-access-tag">OpenAthens</span><strong>UpToDate</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">การแพทย์ &amp; คลินิก</span><h4>UpToDate</h4><p>ระบบสนับสนุนการตัดสินใจทางคลินิก อ้างอิงหลักฐานเชิงประจักษ์ (Evidence-Based) พร้อมข้อมูลยาและเครื่องคำนวณ</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเชื่อมต่อ UpToDate ผ่าน OpenAthens...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+        <div class="db-card" data-cat="research" data-name="Scopus"><div class="db-logo-mock"><span class="db-access-tag">OpenAthens</span><strong>Scopus</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">วิจัย &amp; บรรณานุกรม</span><h4>Scopus</h4><p>ฐานข้อมูลบทคัดย่อและการอ้างอิงงานวิจัยระดับนานาชาติ ครอบคลุมวิทยาศาสตร์ เทคโนโลยี การแพทย์ และสังคมศาสตร์</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเชื่อมต่อ Scopus ผ่าน OpenAthens...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+        <div class="db-card" data-cat="nursing" data-name="CINAHL / EBSCOhost"><div class="db-logo-mock"><span class="db-access-tag">OpenAthens</span><strong>EBSCOhost / CINAHL</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">พยาบาลศาสตร์</span><h4>CINAHL Complete (EBSCOhost)</h4><p>ฐานข้อมูลหลักด้านการพยาบาลและสหเวชศาสตร์ ครอบคลุมวารสารฉบับเต็มและบทความวิจัยทางการพยาบาล</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเชื่อมต่อ EBSCOhost ผ่าน OpenAthens...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+        <div class="db-card" data-cat="research" data-name="ScienceDirect"><div class="db-logo-mock"><span class="db-access-tag">OpenAthens</span><strong>ScienceDirect</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">วิจัย &amp; บรรณานุกรม</span><h4>ScienceDirect</h4><p>ฐานข้อมูลวารสารและหนังสืออิเล็กทรอนิกส์ฉบับเต็มจากสำนักพิมพ์ Elsevier ครอบคลุมวิทยาศาสตร์สุขภาพและเทคโนโลยี</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเชื่อมต่อ ScienceDirect ผ่าน OpenAthens...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+        <div class="db-card" data-cat="medicine" data-name="PubMed NCBI LinkOut"><div class="db-logo-mock"><span class="db-access-tag">CRA LinkOut</span><strong>PubMed (CRA LinkOut)</strong><span>Logo Mockup (300×120 px)</span></div><div class="db-body"><span class="db-cat">การแพทย์ &amp; คลินิก</span><h4>PubMed (เชื่อมต่อสิทธิ์ CRA Library)</h4><p>ฐานข้อมูลชีวการแพทย์จาก NLM พร้อมปุ่มเชื่อมโยงบทความฉบับเต็มที่ห้องสมุดราชวิทยาลัยจุฬาภรณ์บอกรับ</p><div class="db-actions"><a href="#" class="btn-sky" onclick="showToast('กำลังเปิด PubMed พร้อมสิทธิ์ CRA LinkOut...')">เข้าใช้งาน <i class="fa-solid fa-arrow-up-right-from-square"></i></a><a href="#" class="btn-soft">คู่มือ</a></div></div></div>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- PAGE 2: E-JOURNALS -->
+  <main id="page-journals" class="sub-page">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">วารสารอิเล็กทรอนิกส์ (E-Journals)</span></div><div class="sub-hero-row"><div><h2>วารสารอิเล็กทรอนิกส์ (E-Journals &amp; Flipster)</h2><p>สืบค้นรายชื่อวารสารวิชาการบอกรับ วารสารราชวิทยาลัยจุฬาภรณ์ และนิตยสารออนไลน์ (EBSCO Flipster)</p></div><a href="#" class="btn-primary" onclick="showToast('เปิดระบบ Publication Finder (EBSCO)...')"><i class="fa-solid fa-magnifying-glass"></i> ค้นหาใน Publication Finder</a></div></div></section>
+    <section class="sec-body"><div class="container">
+      <div class="featured-journals">
+        <div class="fj-card"><div class="fj-cover blue"><small>CRA Journal</small><strong>วารสารราชวิทยาลัยจุฬาภรณ์</strong><small>Cover Mockup</small></div><div class="fj-info"><h4>วารสารวิชาการราชวิทยาลัยจุฬาภรณ์ (CRA Journal)</h4><p>แหล่งเผยแพร่บทความวิจัยและบทความวิชาการด้านการแพทย์ การพยาบาล และวิทยาศาสตร์สุขภาพ</p><a href="#" class="btn-sky" onclick="showToast('เปิดหน้าวารสารวิชาการราชวิทยาลัยจุฬาภรณ์...')">เข้าอ่านวารสาร &rarr;</a></div></div>
+        <div class="fj-card"><div class="fj-cover orange"><small>E-Magazines</small><strong>EBSCO Flipster Digital</strong><small>Cover Mockup</small></div><div class="fj-info"><h4>นิตยสารอิเล็กทรอนิกส์ (Flipster e-Magazines)</h4><p>อ่านนิตยสารชั้นนำด้านสุขภาพ วิทยาศาสตร์ เทคโนโลยี และไลฟ์สไตล์ ผ่านเว็บและแอปพลิเคชันได้ทุกที่</p><a href="#" class="btn-primary" style="padding:8px 16px;" onclick="showToast('กำลังเชื่อมต่อระบบ Flipster...')">เปิดอ่าน Flipster &rarr;</a></div></div>
+      </div>
+      <div class="filter-toolbar"><div class="filter-top" style="margin-bottom:0;"><div class="search-box"><i class="fa-solid fa-magnifying-glass"></i><input type="text" id="journalSearch" placeholder="ค้นหาชื่อวารสาร หรือเลข ISSN เช่น Lancet, NEJM, Nursing..." oninput="filterJournals()"></div><div class="pill-row"><button class="pill active" onclick="setJCat(this, 'all')">ทั้งหมด</button><button class="pill" onclick="setJCat(this, 'medical')">การแพทย์</button><button class="pill" onclick="setJCat(this, 'nursing')">พยาบาลศาสตร์</button><button class="pill" onclick="setJCat(this, 'thai')">วารสารภาษาไทย</button></div></div></div>
+      <div class="journal-list" id="journalList">
+        <div class="j-row" data-cat="medical" data-name="The New England Journal of Medicine NEJM 0028-4793"><div class="j-meta"><h4>The New England Journal of Medicine (NEJM)</h4><div class="j-tags"><span>การแพทย์</span><div>ISSN: 0028-4793 | สำนักพิมพ์: Massachusetts Medical Society</div></div></div><a href="#" class="btn-sky" onclick="showToast('กำลังเปิดฉบับเต็ม NEJM ผ่าน OpenAthens...')">อ่านฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <div class="j-row" data-cat="medical" data-name="The Lancet Oncology 1470-2045"><div class="j-meta"><h4>The Lancet Oncology</h4><div class="j-tags"><span>การแพทย์</span><div>ISSN: 1470-2045 | ฐานข้อมูล: ClinicalKey / ScienceDirect</div></div></div><a href="#" class="btn-sky" onclick="showToast('กำลังเปิดฉบับเต็ม The Lancet Oncology...')">อ่านฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <div class="j-row" data-cat="nursing" data-name="Journal of Advanced Nursing 1365-2648"><div class="j-meta"><h4>Journal of Advanced Nursing</h4><div class="j-tags"><span>พยาบาลศาสตร์</span><div>ISSN: 1365-2648 | ฐานข้อมูล: CINAHL / Wiley</div></div></div><a href="#" class="btn-sky" onclick="showToast('กำลังเปิดฉบับเต็ม Journal of Advanced Nursing...')">อ่านฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+        <div class="j-row" data-cat="thai" data-name="วารสารวิจัยสุขภาพและการพยาบาล ราชวิทยาลัยจุฬาภรณ์"><div class="j-meta"><h4>วารสารราชวิทยาลัยจุฬาภรณ์ / วารสารด้านวิทยาศาสตร์สุขภาพ (ThaiJO)</h4><div class="j-tags"><span>วารสารภาษาไทย</span><div>Open Access | เชื่อมต่อระบบฐานข้อมูล ThaiJO</div></div></div><a href="#" class="btn-sky" onclick="showToast('กำลังเปิดวารสารบนระบบ ThaiJO...')">อ่านฉบับเต็ม <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- PAGE 3: SELF RENEW -->
+  <main id="page-renew" class="sub-page">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">ตรวจสอบรายการยืมและต่ออายุ (Self Renew)</span></div><div class="sub-hero-row"><div><h2>ตรวจสอบรายการยืมและต่ออายุออนไลน์ (Self Renew)</h2><p>เชื่อมต่อบัญชีสมาชิกห้องสมุด FOLIO เพื่อตรวจสอบประวัติการยืม กำหนดส่งคืน และกดต่ออายุออนไลน์ด้วยตนเอง</p></div><a href="#" class="btn-primary" onclick="showToast('เชื่อมต่อหน้าเข้าสู่ระบบสมาชิก FOLIO...')"><i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ My Library (FOLIO)</a></div></div></section>
+    <section class="sec-body"><div class="container">
+      <div class="folio-banner"><div><span style="font-size:12px; font-weight:700; color:var(--orange-500);">ตัวอย่างการแสดงผลเมื่อเชื่อมต่อบัญชี FOLIO (Mockup View)</span><h3 style="font-size:20px; color:var(--ink-900); margin-top:2px;">บัญชีสมาชิก: นักศึกษา / บุคลากรราชวิทยาลัยจุฬาภรณ์</h3><p style="font-size:13.5px; color:var(--ink-500);">สามารถต่ออายุการยืมล่วงหน้าได้ก่อนครบกำหนด หากหนังสือไม่ติดรายการจอง (Hold) จากผู้อื่น</p></div><button class="btn-sky" onclick="renewAll()"><i class="fa-solid fa-rotate"></i> ต่ออายุทั้งหมดที่เข้าเงื่อนไข</button></div>
+      <div class="stat-grid-3">
+        <div class="stat-card"><div class="stat-ico" style="background:var(--sky-100); color:var(--sky-600);"><i class="fa-solid fa-book-open"></i></div><div><h3>2 เล่ม</h3><span>รายการที่กำลังยืมปัจจุบัน</span></div></div>
+        <div class="stat-card"><div class="stat-ico" style="background:var(--orange-50); color:var(--orange-500);"><i class="fa-regular fa-clock"></i></div><div><h3>1 เล่ม</h3><span>ใกล้ครบกำหนดส่งคืนภายใน 3 วัน</span></div></div>
+        <div class="stat-card"><div class="stat-ico" style="background:var(--green-50); color:var(--green-600);"><i class="fa-solid fa-circle-check"></i></div><div><h3>0 บาท</h3><span>ยอดค่าปรับค้างชำระ</span></div></div>
+      </div>
+      <h3 style="font-size:18px; color:var(--ink-900); margin-bottom:14px;">รายการหนังสือที่กำลังยืม (Mockup)</h3>
+      <div class="loan-list">
+        <div class="loan-item"><div><h4 style="font-size:15.5px; color:var(--ink-900);">Clinical Oncology &amp; Precision Medicine (Call No. QZ 200 C641)</h4><div style="font-size:12.5px; color:var(--ink-500);">วันที่ยืม: 18 ธ.ค. 2569 | ต่ออายุแล้ว: 0 / 1 ครั้ง</div><span class="due-badge due-soon" id="due1">ครบกำหนดส่งคืน: 1 ม.ค. 2570</span></div><button class="btn-primary" id="btnRenew1" onclick="renewItem('due1', 'btnRenew1', '15 ม.ค. 2570')"><i class="fa-solid fa-rotate-right"></i> ต่ออายุการยืม</button></div>
+        <div class="loan-item"><div><h4 style="font-size:15.5px; color:var(--ink-900);">Research Methodology for Health Sciences (Call No. W 20.5 R432)</h4><div style="font-size:12.5px; color:var(--ink-500);">วันที่ยืม: 22 ธ.ค. 2569 | ต่ออายุแล้ว: 0 / 1 ครั้ง</div><span class="due-badge due-ok" id="due2">ครบกำหนดส่งคืน: 5 ม.ค. 2570</span></div><button class="btn-sky" id="btnRenew2" onclick="renewItem('due2', 'btnRenew2', '19 ม.ค. 2570')"><i class="fa-solid fa-rotate-right"></i> ต่ออายุการยืม</button></div>
+      </div>
+      <h3 style="font-size:18px; color:var(--ink-900); margin-bottom:14px;">สิทธิ์และระเบียบการยืม-คืนทรัพยากรสารสนเทศ</h3>
+      <div class="priv-grid">
+        <div class="priv-card"><h4>นักศึกษาปริญญาตรี</h4><ul><li>• จำนวนสูงสุด: <strong>10 เล่ม</strong></li><li>• ระยะเวลายืม: <strong>14 วัน</strong></li><li>• ต่ออายุได้: 1 ครั้ง (14 วัน)</li><li>• ค่าปรับ: 5 บาท / เล่ม / วัน</li></ul></div>
+        <div class="priv-card"><h4>นักศึกษาบัณฑิตศึกษา</h4><ul><li>• จำนวนสูงสุด: <strong>15 เล่ม</strong></li><li>• ระยะเวลายืม: <strong>30 วัน</strong></li><li>• ต่ออายุได้: 1 ครั้ง (30 วัน)</li><li>• ค่าปรับ: 5 บาท / เล่ม / วัน</li></ul></div>
+        <div class="priv-card"><h4>อาจารย์ / นักวิจัย</h4><ul><li>• จำนวนสูงสุด: <strong>20 เล่ม</strong></li><li>• ระยะเวลายืม: <strong>30 วัน</strong></li><li>• ต่ออายุได้: 2 ครั้ง (30 วัน)</li><li>• ค่าปรับ: 5 บาท / เล่ม / วัน</li></ul></div>
+        <div class="priv-card"><h4>บุคลากรราชวิทยาลัยฯ</h4><ul><li>• จำนวนสูงสุด: <strong>10 เล่ม</strong></li><li>• ระยะเวลายืม: <strong>14 วัน</strong></li><li>• ต่ออายุได้: 1 ครั้ง (14 วัน)</li><li>• ค่าปรับ: 5 บาท / เล่ม / วัน</li></ul></div>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- PAGE 4: OPENATHENS SSO -->
+  <main id="page-openathens" class="sub-page">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">คู่มือใช้นอกเครือข่าย (OpenAthens SSO)</span></div><div class="sub-hero-row"><div><h2>การเข้าใช้ทรัพยากรจากนอกเครือข่าย (OpenAthens SSO)</h2><p>เข้าถึงฐานข้อมูลออนไลน์ E-Books และ E-Journals ได้จากทุกที่ทั่วโลกโดยไม่ต้องตั้งค่า VPN เพียงใช้บัญชีอีเมลสถาบัน</p></div><a href="#" class="btn-primary" onclick="showToast('กำลังพาไปยังหน้าล็อกอิน OpenAthens...')"><i class="fa-solid fa-right-to-bracket"></i> เข้าสู่ระบบ OpenAthens ทันที</a></div></div></section>
+    <section class="sec-body"><div class="container">
+      <h3 style="font-size:19px; color:var(--ink-900); margin-bottom:16px;">4 ขั้นตอนง่ายๆ ในการเข้าใช้งาน</h3>
+      <div class="steps-grid">
+        <div class="step-card"><div class="step-num">1</div><h4>เลือกฐานข้อมูลที่ต้องการ</h4><p>คลิกเลือกฐานข้อมูลจากหน้าเว็บห้องสมุด หรือเลือกปุ่ม <strong>Sign in via Institution / OpenAthens</strong> บนหน้าเว็บฐานข้อมูล</p></div>
+        <div class="step-card"><div class="step-num">2</div><h4>ค้นหาชื่อสถาบัน</h4><p>พิมพ์ค้นหาและเลือก <strong>Chulabhorn Royal Academy</strong> ในช่องเลือกสถาบัน (Find your institution)</p></div>
+        <div class="step-card"><div class="step-num">3</div><h4>ล็อกอินด้วยอีเมลสถาบัน</h4><p>กรอกอีเมลราชวิทยาลัยจุฬาภรณ์ (<code>@cra.ac.th</code> / <code>@edu.cra.ac.th</code> / <code>@pccms.ac.th</code>) พร้อมรหัสผ่าน</p></div>
+        <div class="step-card"><div class="step-num">4</div><h4>เริ่มสืบค้นและดาวน์โหลด</h4><p>ระบบจะยืนยันสิทธิ์อัตโนมัติ สามารถสืบค้นและดาวน์โหลดบทความฉบับเต็มได้ทันทีทุกอุปกรณ์</p></div>
+      </div>
+      <div class="oa-split">
+        <div class="panel-box"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:14px;">วิดีโอสาธิตและคู่มือ PDF</h3><div class="vid-mock-lg"><div class="play-lg"><i class="fa-solid fa-play"></i></div><strong style="color:var(--ink-900); font-size:14.5px;">Video Mockup: วิธีเข้าใช้งาน OpenAthens (16:9)</strong><span style="font-size:12px; color:var(--sky-600);">ความยาวประมาณ 3–5 นาที</span></div><div style="display:flex; gap:10px; flex-wrap:wrap;"><a href="#" class="btn-sky" onclick="showToast('กำลังดาวน์โหลดคู่มือ OpenAthens (PDF)...')"><i class="fa-solid fa-file-pdf"></i> ดาวน์โหลดคู่มือการใช้งาน (PDF)</a><button class="btn-soft" onclick="switchPage('ask')"><i class="fa-solid fa-headset"></i> แจ้งปัญหาการล็อกอิน</button></div></div>
+        <div class="panel-box"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:14px;">คำถามที่พบบ่อย (FAQ)</h3>
+          <div class="faq-item open"><button class="faq-q" onclick="toggleFaq(this)"><span>จำเป็นต้องติดตั้งโปรแกรม VPN หรือไม่?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a">ไม่จำเป็นต้องติดตั้ง VPN ค่ะ ระบบ OpenAthens รองรับการยืนยันตัวตนผ่านเว็บเบราว์เซอร์โดยตรงทั้งบนคอมพิวเตอร์ แท็บเล็ต และสมาร์ตโฟน</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>นักศึกษาและบุคลากรใช้อีเมลใดในการเข้าสู่ระบบ?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a">บุคลากรใช้บัญชี <strong>@cra.ac.th</strong> และนักศึกษาใช้บัญชี <strong>@edu.cra.ac.th</strong> หรือ <strong>@pccms.ac.th</strong> ที่ได้รับจากราชวิทยาลัยจุฬาภรณ์ค่ะ</div></div>
+          <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)"><span>ล็อกอินแล้วไม่พบสิทธิ์ หรือขึ้นข้อความ Error ต้องทำอย่างไร?</span><i class="fa-solid fa-chevron-down"></i></button><div class="faq-a">แนะนำให้ลองเปิดผ่านโหมดไม่ระบุตัวตน (Incognito) หรือล้างแคชเบราว์เซอร์ หากยังเข้าไม่ได้สามารถทักสอบถามบรรณารักษ์ผ่าน Line OA <strong>@cralibrary</strong> ได้ทันทีค่ะ</div></div>
+        </div>
+      </div>
+    </div></section>
+  </main>
+
+  <!-- PAGE 5: RECOMMENDATION -->
+  <main id="page-recommend" class="sub-page">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">เสนอซื้อหนังสือและทรัพยากร (Recommendation)</span></div><div class="sub-hero-row"><div><h2>เสนอซื้อหนังสือและทรัพยากรสารสนเทศ</h2><p>คณาจารย์ นักวิจัย นักศึกษา และบุคลากร สามารถเสนอรายชื่อหนังสือเล่ม E-Books หรือวารสารเพื่อประกอบการเรียนการสอนและวิจัย</p></div></div></div></section>
+    <section class="sec-body"><div class="container"><div class="form-split">
+      <div class="panel-box"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:16px;">แบบฟอร์มเสนอซื้อทรัพยากรสารสนเทศ</h3>
+        <form onsubmit="handleFormSubmit(event, 'ส่งคำขอเสนอซื้อทรัพยากรเรียบร้อยแล้ว ขอบคุณค่ะ')">
+          <div class="form-grid-2"><div class="field"><label>ประเภททรัพยากร *</label><select required><option value="">-- เลือกประเภท --</option><option>หนังสือเล่ม (Printed Book)</option><option>หนังสืออิเล็กทรอนิกส์ (E-Book)</option><option>วารสาร / ฐานข้อมูล (Journal / Database)</option><option>สื่อโสตทัศน์ / บอร์ดเกมเพื่อการเรียนรู้</option></select></div><div class="field"><label>ความเร่งด่วนในการใช้งาน</label><select><option>ปกติ (ตามรอบจัดซื้อ)</option><option>เร่งด่วน (ใช้ประกอบการเรียนการสอนภาคการศึกษานี้)</option></select></div></div>
+          <div class="field"><label>ชื่อหนังสือ / ชื่อเรื่อง (Title) *</label><input type="text" required placeholder="ระบุชื่อเรื่องภาษาไทยหรือภาษาอังกฤษ"></div>
+          <div class="form-grid-2"><div class="field"><label>ชื่อผู้แต่ง / บรรณาธิการ (Author)</label><input type="text" placeholder="ระบุชื่อผู้แต่ง"></div><div class="field"><label>เลขมาตรฐานสากล (ISBN / ISSN)</label><input type="text" placeholder="เช่น 978-0-323-..."></div></div>
+          <div class="form-grid-2"><div class="field"><label>สำนักพิมพ์และปีที่พิมพ์ (Publisher / Year)</label><input type="text" placeholder="เช่น Elsevier, 2026"></div><div class="field"><label>ลิงก์อ้างอิงตัวอย่าง (URL ถ้ามี)</label><input type="url" placeholder="https://..."></div></div>
+          <hr style="border:none; border-top:1px solid #F1F5F9; margin: 18px 0;">
+          <div class="form-grid-2"><div class="field"><label>ชื่อ-นามสกุล ผู้เสนอซื้อ *</label><input type="text" required placeholder="ระบุชื่อ-นามสกุล"></div><div class="field"><label>สถานะและคณะ/หน่วยงาน *</label><input type="text" required placeholder="เช่น นักศึกษาคณะแพทยศาสตร์ฯ / อาจารย์"></div></div>
+          <div class="field"><label>อีเมลสถาบันสำหรับแจ้งผล *</label><input type="email" required placeholder="name@cra.ac.th หรือ @edu.cra.ac.th"></div>
+          <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;"><i class="fa-solid fa-paper-plane"></i> ส่งแบบฟอร์มเสนอซื้อทรัพยากร</button>
+        </form>
+      </div>
+      <div class="panel-box" style="background:var(--sky-50);"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:16px;">ขั้นตอนการพิจารณาจัดซื้อ</h3>
+        <div class="timeline-step"><div class="t-dot">1</div><div><strong style="font-size:14px; color:var(--ink-900);">รับเรื่องและตรวจสอบความซ้ำซ้อน</strong><p style="font-size:12.5px; color:var(--ink-500);">บรรณารักษ์ตรวจสอบว่ามีทรัพยากรรายการนี้ในระบบ FOLIO แล้วหรือไม่</p></div></div>
+        <div class="timeline-step"><div class="t-dot">2</div><div><strong style="font-size:14px; color:var(--ink-900);">ตรวจสอบราคาและงบประมาณ</strong><p style="font-size:12.5px; color:var(--ink-500);">ประสานงานสำนักพิมพ์หรือตัวแทนจำหน่ายเพื่อขอใบเสนอราคา</p></div></div>
+        <div class="timeline-step"><div class="t-dot">3</div><div><strong style="font-size:14px; color:var(--ink-900);">ดำเนินการจัดซื้อและลงรายการ</strong><p style="font-size:12.5px; color:var(--ink-500);">จัดซื้อ จัดทำรายการบรรณานุกรม และเตรียมความพร้อมให้บริการ</p></div></div>
+        <div class="timeline-step" style="margin-bottom:0;"><div class="t-dot" style="background:var(--orange-500); color:var(--white);">4</div><div><strong style="font-size:14px; color:var(--ink-900);">แจ้งผลให้ผู้เสนอซื้อทางอีเมล</strong><p style="font-size:12.5px; color:var(--ink-500);">แจ้งเตือนทันทีเมื่อหนังสือพร้อมให้บริการยืมหรือเข้าอ่านแบบ E-Book</p></div></div>
+      </div>
+    </div></div></section>
+  </main>
+
+  <!-- PAGE 6: ASK A LIBRARIAN -->
+  <main id="page-ask" class="sub-page">
+    <section class="sub-hero"><div class="container"><div class="breadcrumb"><a href="index.html">หน้าหลัก</a> <i class="fa-solid fa-chevron-right" style="font-size:10px;"></i> <span class="cur">ถามบรรณารักษ์ (Ask a Librarian)</span></div><div class="sub-hero-row"><div><h2>ถามบรรณารักษ์ (Ask a Librarian)</h2><p>สอบถามข้อมูลการใช้บริการห้องสมุด ช่วยค้นคว้างานวิจัย แจ้งปัญหาการเข้าใช้งานฐานข้อมูล หรือนัดหมายคำปรึกษา</p></div></div></div></section>
+    <section class="sec-body"><div class="container">
+      <div class="contact-grid-4">
+        <div class="ch-card"><div class="ch-ico" style="background:#ECFDF5; color:#059669;"><i class="fa-brands fa-line"></i></div><h4 style="font-size:15px; color:var(--ink-900);">Line Official Account</h4><p style="font-size:13px; color:var(--ink-500); margin-bottom:6px;">ID: <strong>@cralibrary</strong></p><div class="qr-mock"><i class="fa-solid fa-qrcode" style="font-size:36px;"></i><span>QR Code Mockup</span></div></div>
+        <div class="ch-card"><div class="ch-ico" style="background:var(--sky-100); color:var(--sky-600);"><i class="fa-solid fa-phone"></i></div><h4 style="font-size:15px; color:var(--ink-900);">โทรศัพท์ติดต่อ</h4><p style="font-size:14px; color:var(--sky-600); font-weight:700; margin:6px 0;">02-576-6000</p><p style="font-size:12.5px; color:var(--ink-500);">จันทร์–พฤหัสบดี 08.00–20.00 น.<br>ศุกร์ 08.00–16.00 น.</p></div>
+        <div class="ch-card"><div class="ch-ico" style="background:var(--orange-50); color:var(--orange-500);"><i class="fa-solid fa-envelope"></i></div><h4 style="font-size:15px; color:var(--ink-900);">อีเมลห้องสมุด</h4><p style="font-size:14px; color:var(--orange-500); font-weight:700; margin:6px 0;">library@cra.ac.th</p><p style="font-size:12.5px; color:var(--ink-500);">ตอบกลับภายใน 1 วันทำการ</p></div>
+        <div class="ch-card"><div class="ch-ico" style="background:var(--sky-100); color:var(--sky-600);"><i class="fa-brands fa-facebook"></i></div><h4 style="font-size:15px; color:var(--ink-900);">Social Media</h4><p style="font-size:13px; color:var(--ink-700); margin-top:6px;">Facebook: <strong>CRA Library</strong><br>Instagram: <strong>CRA Library</strong></p></div>
+      </div>
+      <div class="form-split">
+        <div class="panel-box"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:16px;">ส่งคำถามถึงบรรณารักษ์ออนไลน์</h3>
+          <form onsubmit="handleFormSubmit(event, 'ได้รับคำถามของคุณแล้ว บรรณารักษ์จะรีบติดต่อกลับค่ะ')">
+            <div class="form-grid-2"><div class="field"><label>ชื่อ-นามสกุล *</label><input type="text" required placeholder="ระบุชื่อ-นามสกุล"></div><div class="field"><label>อีเมลสำหรับตอบกลับ *</label><input type="email" required placeholder="name@cra.ac.th"></div></div>
+            <div class="field"><label>หัวข้อที่ต้องการสอบถาม *</label><select required><option value="">-- เลือกหัวข้อ --</option><option>การสืบค้นข้อมูลและฐานข้อมูลออนไลน์</option><option>ปัญหาการเข้าใช้งาน OpenAthens SSO</option><option>การยืม-คืน ต่ออายุ และสิทธิ์สมาชิก FOLIO</option><option>การติดตั้งโปรแกรม IBM SPSS / EndNote / Turnitin</option><option>การจองห้อง Green Studio / แว่น MR Holo Anatomy / บอร์ดเกม</option><option>อื่นๆ</option></select></div>
+            <div class="field"><label>รายละเอียดคำถาม *</label><textarea rows="4" required placeholder="พิมพ์คำถามหรือรายละเอียดปัญหาที่พบ..."></textarea></div>
+            <button type="submit" class="btn-primary" style="width:100%; justify-content:center; padding:12px;"><i class="fa-solid fa-paper-plane"></i> ส่งคำถามถึงบรรณารักษ์</button>
+          </form>
+        </div>
+        <div class="panel-box" style="background:var(--sky-50);"><h3 style="font-size:18px; color:var(--ink-900); margin-bottom:12px;">สถานที่ตั้งและเวลาทำการ</h3><p style="font-size:13.5px; color:var(--ink-700); margin-bottom:14px;"><strong>ห้องสมุดราชวิทยาลัยจุฬาภรณ์</strong><br>งานทรัพยากรการเรียนรู้ สำนักบริหารการศึกษาและบริการวิชาการ<br>เลขที่ 906 ถนนกำแพงเพชร 6 แขวงตลาดบางเขน เขตหลักสี่ กรุงเทพมหานคร 10210</p><div style="height:150px; border-radius:14px; border:2px dashed #7DD3FC; background:var(--white); display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--sky-600); font-size:12.5px; font-weight:600; gap:6px; margin-bottom:14px;"><i class="fa-solid fa-map-location-dot" style="font-size:28px;"></i><span>Google Maps Embed Mockup</span></div><div style="font-size:13px; color:var(--ink-700);"><strong>เวลาเปิดให้บริการ:</strong><br>• วันจันทร์ – วันพฤหัสบดี: 08.00 – 20.00 น.<br>• วันศุกร์: 08.00 – 16.00 น.<br>• ปิดทำการวันเสาร์ – วันอาทิตย์ และวันหยุดนักขัตฤกษ์</div></div>
+      </div>
+    </div></section>
+  </main>
+
+  <footer><div class="container"><div class="foot-bottom" style="border:none; padding-top:0;">© 2026 ห้องสมุดกลาง ราชวิทยาลัยจุฬาภรณ์ (CRA Central Library). All Rights Reserved.</div></div></footer>
+  <div class="toast" id="toast"><i class="fa-solid fa-circle-check"></i><span id="toastMsg">ดำเนินการสำเร็จ</span></div>
+
+  <script>
+    function toggleSubMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
+    function switchPage(pageId) {
+      document.querySelectorAll('.sub-page').forEach(p => p.classList.remove('active'));
+      const target = document.getElementById('page-' + pageId);
+      if (target) target.classList.add('active');
+      document.querySelectorAll('.sw-btn').forEach(btn => btn.classList.toggle('active', btn.dataset.target === pageId));
+      window.location.hash = pageId;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+    window.addEventListener('DOMContentLoaded', () => {
+      const hash = window.location.hash.replace('#', '');
+      if (['databases', 'journals', 'renew', 'openathens', 'recommend', 'ask'].includes(hash)) switchPage(hash);
+    });
+    let toastTimer;
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      document.getElementById('toastMsg').textContent = msg;
+      el.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.remove('show'), 3200);
+    }
+    let activeDbCat = 'all', activeDbLetter = 'all';
+    function setDbCat(btn, cat) { document.querySelectorAll('#dbCatPills .pill').forEach(p => p.classList.remove('active')); btn.classList.add('active'); activeDbCat = cat; filterDatabases(); }
+    function filterDbLetter(btn, letter) { document.querySelectorAll('.az-btn').forEach(b => b.classList.remove('active')); btn.classList.add('active'); activeDbLetter = letter; filterDatabases(); }
+    function filterDatabases() {
+      const q = document.getElementById('dbSearch').value.toLowerCase();
+      document.querySelectorAll('#dbGrid .db-card').forEach(card => {
+        const name = card.dataset.name.toLowerCase(), cat = card.dataset.cat;
+        card.style.display = (name.includes(q) && (activeDbCat === 'all' || cat === activeDbCat) && (activeDbLetter === 'all' || card.dataset.name.toUpperCase().startsWith(activeDbLetter))) ? 'flex' : 'none';
+      });
+    }
+    let activeJCat = 'all';
+    function setJCat(btn, cat) { btn.parentElement.querySelectorAll('.pill').forEach(p => p.classList.remove('active')); btn.classList.add('active'); activeJCat = cat; filterJournals(); }
+    function filterJournals() {
+      const q = document.getElementById('journalSearch').value.toLowerCase();
+      document.querySelectorAll('#journalList .j-row').forEach(row => {
+        row.style.display = (row.dataset.name.toLowerCase().includes(q) && (activeJCat === 'all' || row.dataset.cat === activeJCat)) ? 'flex' : 'none';
+      });
+    }
+    function renewItem(dueId, btnId, newDate) {
+      const dueEl = document.getElementById(dueId), btnEl = document.getElementById(btnId);
+      dueEl.textContent = 'ต่ออายุสำเร็จ — ครบกำหนดใหม่: ' + newDate;
+      dueEl.className = 'due-badge due-ok';
+      btnEl.disabled = true; btnEl.style.opacity = '0.55';
+      btnEl.innerHTML = '<i class="fa-solid fa-check"></i> ต่ออายุแล้ว';
+      showToast('ต่ออายุการยืมเรียบร้อยแล้ว กำหนดส่งคืนใหม่ ' + newDate);
+    }
+    function renewAll() { renewItem('due1', 'btnRenew1', '15 ม.ค. 2570'); renewItem('due2', 'btnRenew2', '19 ม.ค. 2570'); }
+    function toggleFaq(btn) { btn.parentElement.classList.toggle('open'); }
+    function handleFormSubmit(e, msg) { e.preventDefault(); e.target.reset(); showToast(msg); }
+  </script>
+</body>
+</html>
