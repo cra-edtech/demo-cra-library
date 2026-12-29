@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ห้องสมุดกลาง ราชวิทยาลัยจุฬาภรณ์ | CRA Central Library</title>
+
+  <!-- Google Fonts Fallback -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Thai:wght@300;400;500;600;700&family=Prompt:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+
+  <!-- Modular CSS -->
+  <link rel="stylesheet" href="css/fonts.css">
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/home.css">
+</head>
+<body>
+
+  <div class="openathens-bar">
+    <i class="fa-solid fa-key"></i> การเข้าใช้ทรัพยากรอิเล็กทรอนิกส์และฐานข้อมูลของห้องสมุด กรุณาล็อกอินผ่านระบบ <strong>OpenAthens</strong>
+    <a href="subpages.html#openathens">เข้าสู่ระบบ OpenAthens &rarr;</a>
+  </div>
+
+  <header>
+    <div class="container nav-wrap">
+      <a href="index.html" class="brand">
+        <div class="brand-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+            <path d="M12 5.5C9.8 4.2 6.8 4 4 4.8V18.2C6.8 17.4 9.8 17.6 12 19C14.2 17.6 17.2 17.4 20 18.2V4.8C17.2 4 14.2 4.2 12 5.5Z" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            <path d="M12 5.5V19" stroke="#FFD0B0" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>ห้องสมุดราชวิทยาลัยจุฬาภรณ์</h1>
+          <span>Chulabhorn Royal Academy Library</span>
+        </div>
+      </a>
+
+      <ul class="nav-links">
+        <li><a href="index.html" class="active">หน้าหลัก</a></li>
+        <li><a href="subpages.html#databases">e-Resource</a></li>
+        <li><a href="#software">Research &amp; Software</a></li>
+        <li><a href="#spaces">พื้นที่และเทคโนโลยี</a></li>
+        <li><a href="#km">KM &amp; วิดีโออบรม</a></li>
+        <li><a href="subpages.html#recommend">บริการห้องสมุด</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <a href="subpages.html#renew" class="btn-mylibrary"><i class="fa-solid fa-user"></i> <span>My Library</span></a>
+        <button class="mobile-btn" onclick="toggleMenu()" aria-label="เมนู"><i class="fa-solid fa-bars"></i></button>
+      </div>
+    </div>
+
+    <div class="mobile-drawer" id="mobileDrawer">
+      <ul>
+        <li><a href="index.html">หน้าหลัก</a></li>
+        <li><a href="subpages.html#databases">e-Resource (ฐานข้อมูล / วารสาร / E-Books)</a></li>
+        <li><a href="#software" onclick="toggleMenu()">Research &amp; Software (SPSS / EndNote / Turnitin)</a></li>
+        <li><a href="#spaces" onclick="toggleMenu()">พื้นที่และเทคโนโลยี (Green Studio / VR / Board Games)</a></li>
+        <li><a href="#km" onclick="toggleMenu()">KM &amp; วิดีโออบรม / ตารางอบรม</a></li>
+        <li><a href="subpages.html#recommend">บริการห้องสมุด (ยืม-คืน / เสนอซื้อ / ถามบรรณารักษ์)</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <div class="hero-top-meta">
+        <div class="status-chip">
+          <span class="dot-live"></span> เปิดให้บริการ: จันทร์–พฤหัสบดี 08.00 – 20.00 น. | ศุกร์ 08.00 – 16.00 น.
+        </div>
+      </div>
+
+      <div class="hero-title-wrap">
+        <h2>CRA <span>Central Library</span></h2>
+        <p>Center of Library — ห้องสมุดกลางและศูนย์กลางทรัพยากรการเรียนรู้ ราชวิทยาลัยจุฬาภรณ์</p>
+      </div>
+
+      <div class="search-dock">
+        <div class="dock-header">
+          <div class="engine-tabs">
+            <button type="button" class="eng-tab active" onclick="setEngine(this, 'ค้นหาหนังสือ สื่อ และทรัพยากรในห้องสมุด (FOLIO)...')">
+              <i class="fa-solid fa-book"></i> CRA Library Resource (FOLIO)
+            </button>
+            <button type="button" class="eng-tab" onclick="setEngine(this, 'สืบค้นบทความวิจัย ฐานข้อมูล และ E-Journals (EBSCO Discovery)...')">
+              <i class="fa-solid fa-globe"></i> EBSCO Discovery Service (EDS)
+            </button>
+          </div>
+          <a href="#" class="adv-btn"><i class="fa-solid fa-sliders"></i> Advanced Search</a>
+        </div>
+
+        <div class="search-field-wrap">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input type="text" id="searchInput" placeholder="ค้นหาหนังสือ สื่อ และทรัพยากรในห้องสมุด (FOLIO)...">
+          <button type="button" class="btn-search">ค้นหา</button>
+        </div>
+
+        <div class="filter-chips">
+          <span>ประเภททรัพยากร:</span>
+          <button type="button" class="chip active" onclick="setChip(this)">ทุกประเภท</button>
+          <button type="button" class="chip" onclick="setChip(this)">หนังสือ</button>
+          <button type="button" class="chip" onclick="setChip(this)">วารสาร</button>
+          <button type="button" class="chip" onclick="setChip(this)">วิทยานิพนธ์</button>
+          <button type="button" class="chip" onclick="setChip(this)">Course Reserves</button>
+        </div>
+      </div>
+
+      <div class="quick-dock">
+        <a href="subpages.html#databases" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-database"></i></div>
+          <h4>ฐานข้อมูลออนไลน์</h4>
+          <span>E-Databases</span>
+        </a>
+        <a href="subpages.html#journals" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+          <h4>วารสารอิเล็กทรอนิกส์</h4>
+          <span>E-Journals</span>
+        </a>
+        <a href="subpages.html#renew" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-rotate-right"></i></div>
+          <h4>ตรวจสอบรายการยืม</h4>
+          <span>Self Renew</span>
+        </a>
+        <a href="subpages.html#openathens" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-globe"></i></div>
+          <h4>คู่มือใช้นอกเครือข่าย</h4>
+          <span>OpenAthens SSO</span>
+        </a>
+        <a href="subpages.html#recommend" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-cart-plus"></i></div>
+          <h4>เสนอซื้อหนังสือ</h4>
+          <span>Recommendation</span>
+        </a>
+        <a href="subpages.html#ask" class="qd-item">
+          <div class="qd-icon"><i class="fa-solid fa-comments"></i></div>
+          <h4>ถามบรรณารักษ์</h4>
+          <span>Ask a Librarian</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h3>ข่าวประชาสัมพันธ์ (Banner Highlights)</h3>
+          <p>พื้นที่จัดแสดงแบนเนอร์ประชาสัมพันธ์แนวนอน กิจกรรมเด่น และประกาศสำคัญจากห้องสมุด</p>
+        </div>
+        <a href="#" class="btn-ghost">ดูประกาศทั้งหมด &rarr;</a>
+      </div>
+
+      <div class="h-banner-slider">
+        <div class="h-slide active">
+          <div class="h-slide-inner">
+            <span class="h-slide-badge">Banner 01</span>
+            <h4>พื้นที่วางภาพแบนเนอร์ประชาสัมพันธ์แนวนอนที่ 1</h4>
+            <p>วางไฟล์ภาพแบนเนอร์เต็มกรอบโดยไม่มีข้อความทับภาพ (เช่น งาน CRA Book Fair, อบรมฐานข้อมูล)</p>
+            <span class="dim-tag"><i class="fa-regular fa-image"></i> ขนาดแนะนำ: 1920 × 720 px (สัดส่วน 16:6)</span>
+          </div>
+        </div>
+        <div class="h-slide">
+          <div class="h-slide-inner">
+            <span class="h-slide-badge">Banner 02</span>
+            <h4>พื้นที่วางภาพแบนเนอร์ประชาสัมพันธ์แนวนอนที่ 2</h4>
+            <p>เหมาะสำหรับประชาสัมพันธ์บริการใหม่ ห้อง Green Studio, แว่น MR Holo Anatomy หรือบอร์ดเกม</p>
+            <span class="dim-tag"><i class="fa-regular fa-image"></i> ขนาดแนะนำ: 1920 × 720 px (สัดส่วน 16:6)</span>
+          </div>
+        </div>
+        <div class="h-slide">
+          <div class="h-slide-inner">
+            <span class="h-slide-badge">Banner 03</span>
+            <h4>พื้นที่วางภาพแบนเนอร์ประชาสัมพันธ์แนวนอนที่ 3</h4>
+            <p>รองรับการคลิกที่ภาพเพื่อเปิดลิงก์ลงทะเบียนหรือรายละเอียดเพิ่มเติม และอัปเดตผ่าน Google Sheets ได้</p>
+            <span class="dim-tag"><i class="fa-regular fa-image"></i> ขนาดแนะนำ: 1920 × 720 px (สัดส่วน 16:6)</span>
+          </div>
+        </div>
+
+        <div class="h-controls">
+          <div class="h-dots">
+            <span class="h-dot active" onclick="goSlide(0)"></span>
+            <span class="h-dot" onclick="goSlide(1)"></span>
+            <span class="h-dot" onclick="goSlide(2)"></span>
+          </div>
+          <div class="h-nav">
+            <span id="hSlideCount">01 / 03</span>
+            <button class="h-arrow" onclick="prevSlide()" aria-label="ก่อนหน้า"><i class="fa-solid fa-chevron-left"></i></button>
+            <button class="h-arrow" onclick="nextSlide()" aria-label="ถัดไป"><i class="fa-solid fa-chevron-right"></i></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tinted">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h3>ทรัพยากรมาใหม่ (New Arrivals)</h3>
+          <p>หนังสือวิชาการและ E-Books แนะนำประจำเดือน</p>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap;">
+          <a href="#" class="btn-ghost">ดูหนังสือใหม่ทั้งหมด</a>
+          <a href="subpages.html#recommend" class="btn-accent">เสนอซื้อหนังสือ</a>
+        </div>
+      </div>
+
+      <div class="books-row">
+        <div class="book-card"><div class="book-3d bc-1"><div><small>Medical Science</small><strong>Clinical Oncology &amp; Precision Medicine</strong></div><em>Book Cover Mockup</em></div><h5>Clinical Oncology &amp; Precision Medicine</h5><span>Medical Collection</span></div>
+        <div class="book-card"><div class="book-3d bc-2"><div><small>Digital Health</small><strong>Artificial Intelligence in Healthcare</strong></div><em>Book Cover Mockup</em></div><h5>Artificial Intelligence in Healthcare</h5><span>E-Books Recommended</span></div>
+        <div class="book-card"><div class="book-3d bc-3"><div><small>Nursing Care</small><strong>Evidence-Based Nursing Practice</strong></div><em>Book Cover Mockup</em></div><h5>Evidence-Based Nursing Practice</h5><span>New Arrival 2026</span></div>
+        <div class="book-card"><div class="book-3d bc-4"><div><small>Research Guide</small><strong>Research Methodology for Health Sciences</strong></div><em>Book Cover Mockup</em></div><h5>Research Methodology for Health Sciences</h5><span>New Arrival 2026</span></div>
+        <div class="book-card"><div class="book-3d bc-5"><div><small>EdTech</small><strong>Digital Transformation in Education</strong></div><em>Book Cover Mockup</em></div><h5>Digital Transformation in Education</h5><span>General Reading</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="spaces">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h3>พื้นที่การเรียนรู้และเทคโนโลยีสมัยใหม่</h3>
+          <p>บริการพื้นที่สร้างสรรค์สื่อและนวัตกรรมการเรียนรู้สำหรับนักศึกษาและบุคลากร</p>
+        </div>
+        <a href="subpages.html#ask" class="btn-ghost">จองพื้นที่และอุปกรณ์ &rarr;</a>
+      </div>
+
+      <div class="bento-spaces">
+        <div class="bento-mock featured">
+          <div class="bento-top"><span class="bento-pill">Media Production</span><div class="bento-ico"><i class="fa-solid fa-video"></i></div></div>
+          <div class="mock-img-hint"><i class="fa-regular fa-image"></i> Mockup พื้นที่วางภาพห้อง Green Studio จริง</div>
+          <div class="bento-bottom"><h4>ห้องสตูดิโอฉากเขียว (Green Studio)</h4><p>ห้องบันทึกภาพและผลิตสื่อการเรียนการสอนครบวงจร พร้อมระบบไฟสตูดิโอ ไมโครโฟน และฉากเขียว</p></div>
+        </div>
+        <div class="bento-mock small-sky">
+          <div class="bento-top"><span class="bento-pill">MR / VR Glasses</span><div class="bento-ico"><i class="fa-solid fa-vr-cardboard"></i></div></div>
+          <div class="bento-bottom"><h4>MR Holo Anatomy &amp; VR</h4><p>แว่นเทคโนโลยีเสมือนจริงเพื่อการเรียนรู้ 3 มิติ</p></div>
+        </div>
+        <div class="bento-mock small-orange">
+          <div class="bento-top"><span class="bento-pill">Edutainment</span><div class="bento-ico"><i class="fa-solid fa-chess"></i></div></div>
+          <div class="bento-bottom"><h4>มุมบอร์ดเกมเพื่อการเรียนรู้</h4><p>คลังบอร์ดเกมฝึกทักษะการคิดและทำงานเป็นทีม</p></div>
+        </div>
+        <div class="bento-mock wide">
+          <div class="bento-top"><span class="bento-pill">Study Space</span><div class="bento-ico"><i class="fa-solid fa-users-rectangle"></i></div></div>
+          <div class="bento-bottom"><h4>พื้นที่อ่านหนังสือและห้องศึกษากลุ่ม (Co-Learning Space)</h4><p>บรรยากาศโปร่งสบาย พร้อมปลั๊กไฟและ Wi-Fi ความเร็วสูงรองรับการทำงานกลุ่ม</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tinted" id="km">
+    <div class="container">
+      <div class="km-grid">
+        <div class="surface-card">
+          <div class="sec-head" style="margin-bottom: 18px;">
+            <div><h3 style="font-size: 21px;">คลังความรู้ KM &amp; วิดีโออบรม</h3></div>
+            <a href="#" class="btn-ghost" style="padding: 6px 14px; font-size: 12px;">ดูวิดีโอทั้งหมด</a>
+          </div>
+          <div class="vid-grid">
+            <a href="#" class="vid-item"><div class="vid-mock-thumb"><div class="play-btn"><i class="fa-solid fa-play"></i></div><span class="vid-ratio">Video Mockup (16:9)</span><span class="vid-time">45:20</span></div><div class="vid-meta"><span>Database Training</span><h5>เทคนิคการสืบค้นฐานข้อมูล Scopus และ Web of Science</h5></div></a>
+            <a href="#" class="vid-item"><div class="vid-mock-thumb"><div class="play-btn"><i class="fa-solid fa-play"></i></div><span class="vid-ratio">Video Mockup (16:9)</span><span class="vid-time">32:15</span></div><div class="vid-meta"><span>Reference Management</span><h5>การจัดการบรรณานุกรมอัตโนมัติด้วยโปรแกรม EndNote</h5></div></a>
+            <a href="subpages.html#openathens" class="vid-item"><div class="vid-mock-thumb"><div class="play-btn"><i class="fa-solid fa-play"></i></div><span class="vid-ratio">Video Mockup (16:9)</span><span class="vid-time">15:40</span></div><div class="vid-meta"><span>Off-Campus Access</span><h5>วิธีใช้งาน OpenAthens เข้าถึงฐานข้อมูลจากนอกสถาบัน</h5></div></a>
+            <a href="#" class="vid-item"><div class="vid-mock-thumb"><div class="play-btn"><i class="fa-solid fa-play"></i></div><span class="vid-ratio">Video Mockup (16:9)</span><span class="vid-time">28:10</span></div><div class="vid-meta"><span>Software Guide</span><h5>คู่มือการติดตั้งและใช้งาน IBM SPSS Statistics เบื้องต้น</h5></div></a>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <div class="sec-head" style="margin-bottom: 18px;">
+            <div><h3 style="font-size: 21px;">ตารางการอบรมประจำเดือน</h3></div>
+            <a href="#" class="btn-ghost" style="padding: 6px 14px; font-size: 12px;">ปฏิทินทั้งหมด</a>
+          </div>
+          <div class="agenda-list">
+            <div class="agenda-item"><div class="agenda-date"><b>28</b><small>พ.ย. 69</small></div><div class="agenda-info"><h5>AI Tools for Literature Review &amp; Research</h5><span>13.30–15.30 น. | Online (Zoom)</span></div><a href="#" class="btn-reg">ลงทะเบียน</a></div>
+            <div class="agenda-item"><div class="agenda-date"><b>04</b><small>ธ.ค. 69</small></div><div class="agenda-info"><h5>การใช้งาน ClinicalKey &amp; UpToDate ทางคลินิก</h5><span>10.00–12.00 น. | Online (MS Teams)</span></div><a href="#" class="btn-reg">ลงทะเบียน</a></div>
+            <div class="agenda-item"><div class="agenda-date"><b>12</b><small>ธ.ค. 69</small></div><div class="agenda-info"><h5>Workshop: การผลิตสื่อวิดีโอใน Green Studio</h5><span>13.00–16.00 น. | ห้องสมุด CRA</span></div><a href="#" class="btn-reg">ลงทะเบียน</a></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="software">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h3>บริการสนับสนุนงานวิจัยและโปรแกรมสำเร็จรูป</h3>
+          <p>ซอฟต์แวร์ลิขสิทธิ์และเครื่องมือช่วยวิจัยที่ห้องสมุดให้บริการ</p>
+        </div>
+        <a href="#" class="btn-ghost">ดูโปรแกรมทั้งหมด &rarr;</a>
+      </div>
+
+      <div class="soft-grid">
+        <div class="soft-card"><div class="soft-mock-img"><i class="fa-solid fa-chart-column"></i><span>Logo / Image Mockup</span></div><div class="soft-body"><span class="soft-tag">Statistical Software</span><h4>IBM SPSS Statistics</h4><p>โปรแกรมวิเคราะห์ข้อมูลทางสถิติ รองรับทั้ง Windows และ macOS พร้อมคู่มือการติดตั้ง (SOP)</p></div></div>
+        <div class="soft-card"><div class="soft-mock-img"><i class="fa-solid fa-quote-right"></i><span>Logo / Image Mockup</span></div><div class="soft-body"><span class="soft-tag">Citation Manager</span><h4>EndNote</h4><p>โปรแกรมจัดการบรรณานุกรมและการอ้างอิงสำหรับงานวิจัยและวิทยานิพนธ์</p></div></div>
+        <div class="soft-card"><div class="soft-mock-img"><i class="fa-solid fa-file-shield"></i><span>Logo / Image Mockup</span></div><div class="soft-body"><span class="soft-tag">Similarity Check</span><h4>Turnitin</h4><p>บริการตรวจสอบความซ้ำซ้อนของผลงานวิชาการก่อนการตีพิมพ์เผยแพร่</p></div></div>
+        <div class="soft-card"><div class="soft-mock-img"><i class="fa-solid fa-microscope"></i><span>Logo / Image Mockup</span></div><div class="soft-body"><span class="soft-tag">Research Support</span><h4>บริการช่วยค้นคว้าวิจัย</h4><p>บริการสืบค้นข้อมูลเฉพาะทาง ยืมระหว่างห้องสมุด (ILL) และตรวจสอบค่า Impact Factor</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec sec-tinted">
+    <div class="container">
+      <div class="sec-head">
+        <div>
+          <h3>ภาพกิจกรรมย้อนหลัง</h3>
+          <p>ประมวลภาพบรรยากาศการอบรมและกิจกรรมส่งเสริมการเรียนรู้ของห้องสมุด</p>
+        </div>
+        <a href="#" class="btn-ghost">ดูภาพกิจกรรมทั้งหมด &rarr;</a>
+      </div>
+      <div class="gal-grid">
+        <div class="gal-card"><div class="gal-mock-photo"><i class="fa-regular fa-images"></i><span>Photo Mockup (16:10)</span></div><div class="gal-body"><span>20 พฤศจิกายน 2569</span><h4>อบรมเชิงปฏิบัติการการสืบค้นฐานข้อมูลทางการแพทย์และวิทยาศาสตร์สุขภาพ</h4><p>บรรยากาศการฝึกอบรมเชิงปฏิบัติการให้แก่นักศึกษาและนักวิจัย...</p></div></div>
+        <div class="gal-card"><div class="gal-mock-photo"><i class="fa-regular fa-images"></i><span>Photo Mockup (16:10)</span></div><div class="gal-body"><span>15 พฤศจิกายน 2569</span><h4>กิจกรรมสาธิตการใช้งาน MR Holo Anatomy และมุมเรียนรู้เสมือนจริง</h4><p>นักศึกษาเข้าทดลองเรียนรู้โครงสร้างกายวิภาคศาสตร์ 3 มิติผ่านแว่น VR...</p></div></div>
+        <div class="gal-card"><div class="gal-mock-photo"><i class="fa-regular fa-images"></i><span>Photo Mockup (16:10)</span></div><div class="gal-body"><span>10 พฤศจิกายน 2569</span><h4>กิจกรรม Library Orientation ต้อนรับนักศึกษาใหม่ราชวิทยาลัยจุฬาภรณ์</h4><p>แนะนำบริการห้องสมุด พื้นที่อ่านหนังสือ และการใช้ทรัพยากรอิเล็กทรอนิกส์...</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <div class="fac-strip">
+    <div class="container fac-flex">
+      <div class="fac-label"><i class="fa-solid fa-building-columns"></i> เครือข่ายห้องสมุดคณะ:</div>
+      <div class="fac-links">
+        <a href="#" class="fac-chip">ห้องสมุดคณะพยาบาลศาสตร์อัครราชกุมารี <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;"></i></a>
+        <a href="#" class="fac-chip">ห้องสมุดคณะแพทยศาสตร์ศรีสวางควัฒน <i class="fa-solid fa-arrow-up-right-from-square" style="font-size:11px;"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <div class="foot-grid">
+        <div><h4>ห้องสมุดราชวิทยาลัยจุฬาภรณ์</h4><p>งานทรัพยากรการเรียนรู้ สำนักบริหารการศึกษาและบริการวิชาการ</p><p>เลขที่ 906 ถนนกำแพงเพชร 6 แขวงตลาดบางเขน เขตหลักสี่ กรุงเทพมหานคร 10210</p><p><i class="fa-solid fa-phone" style="color:var(--sky-600);"></i> 02-576-6000 | <i class="fa-solid fa-envelope" style="color:var(--sky-600);"></i> library@cra.ac.th</p></div>
+        <div><h4>เวลาทำการ (Opening Hours)</h4><ul><li>วันจันทร์ – วันพฤหัสบดี: 08.00 – 20.00 น.</li><li>วันศุกร์: 08.00 – 16.00 น.</li><li>ปิดทำการวันเสาร์ – วันอาทิตย์ และวันหยุดนักขัตฤกษ์</li></ul></div>
+        <div><h4>ช่องทางออนไลน์และโซเชียลมีเดีย</h4><ul><li><i class="fa-brands fa-facebook" style="color:var(--sky-600);"></i> Facebook: CRA Library</li><li><i class="fa-brands fa-instagram" style="color:var(--sky-600);"></i> Instagram: CRA Library</li><li><i class="fa-brands fa-line" style="color:var(--sky-600);"></i> Line Official Account: @cralibrary</li></ul></div>
+      </div>
+      <div class="foot-bottom">© 2026 ห้องสมุดกลาง ราชวิทยาลัยจุฬาภรณ์ (CRA Central Library). All Rights Reserved.</div>
+    </div>
+  </footer>
+
+  <a href="subpages.html#ask" class="chat-fab"><i class="fa-solid fa-comment-dots"></i> <span>ถามบรรณารักษ์</span></a>
+
+  <script>
+    function toggleMenu() { document.getElementById('mobileDrawer').classList.toggle('open'); }
+    function setEngine(btn, text) {
+      document.querySelectorAll('.eng-tab').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('searchInput').placeholder = text;
+    }
+    function setChip(btn) {
+      document.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      btn.classList.add('active');
+    }
+    let hIdx = 0;
+    const hSlides = document.querySelectorAll('.h-slide');
+    const hDots = document.querySelectorAll('.h-dot');
+    const hCount = document.getElementById('hSlideCount');
+    function showHSlide(n) {
+      hIdx = (n + hSlides.length) % hSlides.length;
+      hSlides.forEach((s, i) => s.classList.toggle('active', i === hIdx));
+      hDots.forEach((d, i) => d.classList.toggle('active', i === hIdx));
+      hCount.textContent = `0${hIdx + 1} / 0${hSlides.length}`;
+    }
+    function nextSlide() { showHSlide(hIdx + 1); }
+    function prevSlide() { showHSlide(hIdx - 1); }
+    function goSlide(i) { showHSlide(i); }
+  </script>
+</body>
+</html>
